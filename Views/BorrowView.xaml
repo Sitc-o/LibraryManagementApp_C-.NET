@@ -31,73 +31,86 @@
             </Grid.ColumnDefinitions>
 
             <!-- LEFT PANEL: FORM MƯỢN/TRẢ -->
-            <StackPanel Grid.Column="0">
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+                <StackPanel>
 
-                <!-- CARD MƯỢN SÁCH -->
-                <Border Background="White" CornerRadius="8" Padding="16" Margin="0,0,0,12"
-                        BorderBrush="#D1D9E6" BorderThickness="1">
-                    <Border.Effect>
-                        <DropShadowEffect Color="#000000" Opacity="0.08" BlurRadius="10" ShadowDepth="2"/>
-                    </Border.Effect>
-                    <StackPanel>
-                        <Border Background="#ECFDF5" CornerRadius="6" Padding="10,6" Margin="0,0,0,14">
-                            <TextBlock Text="📖 Cho Mượn Sách" FontWeight="SemiBold" FontSize="13" Foreground="#064E3B"/>
-                        </Border>
+                    <!-- CARD MƯỢN SÁCH -->
+                    <Border Background="White" CornerRadius="8" Padding="16" Margin="0,0,0,12"
+                            BorderBrush="#D1D9E6" BorderThickness="1">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" Opacity="0.08" BlurRadius="10" ShadowDepth="2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <Border Background="#ECFDF5" CornerRadius="6" Padding="10,6" Margin="0,0,0,14">
+                                <TextBlock Text="📖 Cho Mượn Sách" FontWeight="SemiBold" FontSize="13" Foreground="#064E3B"/>
+                            </Border>
 
-                        <TextBlock Text="Mã Sinh Viên *" FontSize="12" Foreground="#6B7280" Margin="0,0,0,4"/>
-                        <TextBox Text="{Binding StudentCode, UpdateSourceTrigger=PropertyChanged}"
-                                 Padding="10,8" FontSize="13" BorderBrush="#D1D9E6" BorderThickness="1"
-                                 Margin="0,0,0,12" x:Name="StudentCodeBox"/>
+                            <TextBlock Text="Mã Sinh Viên *" FontSize="12" Foreground="#6B7280" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding StudentCode, UpdateSourceTrigger=PropertyChanged}"
+                                     Padding="10,8" FontSize="13" BorderBrush="#D1D9E6" BorderThickness="1"
+                                     Margin="0,0,0,12" x:Name="StudentCodeBox"/>
 
-                        <TextBlock Text="Mã Sách (ID) *" FontSize="12" Foreground="#6B7280" Margin="0,0,0,4"/>
-                        <TextBox Text="{Binding BookId, UpdateSourceTrigger=PropertyChanged}"
-                                 Padding="10,8" FontSize="13" BorderBrush="#D1D9E6" BorderThickness="1"
-                                 Margin="0,0,0,14"/>
+                            <TextBlock Text="Mã Sách (ID) *" FontSize="12" Foreground="#6B7280" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding BookId, UpdateSourceTrigger=PropertyChanged}"
+                                     Padding="10,8" FontSize="13" BorderBrush="#D1D9E6" BorderThickness="1"
+                                     Margin="0,0,0,14"/>
 
-                        <Button Command="{Binding BorrowBookCommand}"
-                                Padding="12,10" Background="#059669" Foreground="White"
-                                BorderThickness="0" FontSize="13" FontWeight="SemiBold"
-                                Cursor="Hand">
-                            <Button.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="✓" Margin="0,0,6,0" FontSize="15"/>
-                                    <TextBlock Text="Xác nhận Mượn"/>
-                                </StackPanel>
-                            </Button.Content>
-                        </Button>
-                    </StackPanel>
-                </Border>
+                            <Button Command="{Binding BorrowBookCommand}"
+                                    Padding="12,10" Background="#059669" Foreground="White"
+                                    BorderThickness="0" FontSize="13" FontWeight="SemiBold"
+                                    Cursor="Hand">
+                                <Button.Content>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="✓" Margin="0,0,6,0" FontSize="15"/>
+                                        <TextBlock Text="Xác nhận Mượn"/>
+                                    </StackPanel>
+                                </Button.Content>
+                            </Button>
+                        </StackPanel>
+                    </Border>
 
-                <!-- CARD TRẢ SÁCH -->
-                <Border Background="White" CornerRadius="8" Padding="16"
-                        BorderBrush="#D1D9E6" BorderThickness="1">
-                    <Border.Effect>
-                        <DropShadowEffect Color="#000000" Opacity="0.08" BlurRadius="10" ShadowDepth="2"/>
-                    </Border.Effect>
-                    <StackPanel>
-                        <Border Background="#FFF7ED" CornerRadius="6" Padding="10,6" Margin="0,0,0,14">
-                            <TextBlock Text="↩ Trả Sách" FontWeight="SemiBold" FontSize="13" Foreground="#9A3412"/>
-                        </Border>
+                    <!-- CARD TRẢ SÁCH -->
+                    <Border Background="White" CornerRadius="8" Padding="16"
+                            BorderBrush="#D1D9E6" BorderThickness="1">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" Opacity="0.08" BlurRadius="10" ShadowDepth="2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <Border Background="#FFF7ED" CornerRadius="6" Padding="10,6" Margin="0,0,0,14">
+                                <TextBlock Text="↩ Trả Sách" FontWeight="SemiBold" FontSize="13" Foreground="#9A3412"/>
+                            </Border>
 
-                        <TextBlock Text="Mã Sách cần trả (ID) *" FontSize="12" Foreground="#6B7280" Margin="0,0,0,4"/>
-                        <TextBox Text="{Binding ReturnBookId, UpdateSourceTrigger=PropertyChanged}"
-                                 Padding="10,8" FontSize="13" BorderBrush="#D1D9E6" BorderThickness="1"
-                                 Margin="0,0,0,14"/>
+                            <TextBlock Text="Mã Sách cần trả (ID) *" FontSize="12" Foreground="#6B7280" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding ReturnBookId, UpdateSourceTrigger=PropertyChanged}"
+                                     Padding="10,8" FontSize="13" BorderBrush="#D1D9E6" BorderThickness="1"
+                                     Margin="0,0,0,14"/>
 
-                        <Button Command="{Binding ReturnBookCommand}"
-                                Padding="12,10" Background="#EA580C" Foreground="White"
-                                BorderThickness="0" FontSize="13" FontWeight="SemiBold"
-                                Cursor="Hand">
-                            <Button.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="↩" Margin="0,0,6,0" FontSize="15"/>
-                                    <TextBlock Text="Xác nhận Trả"/>
-                                </StackPanel>
-                            </Button.Content>
-                        </Button>
-                    </StackPanel>
-                </Border>
-            </StackPanel>
+                            <TextBlock Text="Nhận xét / Đánh giá sách (Tùy chọn)" FontSize="12" Foreground="#6B7280" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding ReturnReview, UpdateSourceTrigger=PropertyChanged}"
+                                     TextWrapping="Wrap" AcceptsReturn="True" Height="50"
+                                     Padding="10,8" FontSize="13" BorderBrush="#D1D9E6" BorderThickness="1"
+                                     Margin="0,0,0,14"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10"
+                                        Visibility="{Binding IsAiLoading, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Text="⏳ AI đang phân tích đánh giá..." FontSize="11" Foreground="#EA580C" FontStyle="Italic"/>
+                            </StackPanel>
+
+                            <Button Command="{Binding ReturnBookCommand}"
+                                    Padding="12,10" Background="#EA580C" Foreground="White"
+                                    BorderThickness="0" FontSize="13" FontWeight="SemiBold"
+                                    Cursor="Hand">
+                                <Button.Content>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="↩" Margin="0,0,6,0" FontSize="15"/>
+                                        <TextBlock Text="Xác nhận Trả"/>
+                                    </StackPanel>
+                                </Button.Content>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
 
             <!-- RIGHT PANEL: DANH SÁCH ĐANG MƯỢN -->
             <Border Grid.Column="2" Background="White" CornerRadius="8"
@@ -141,6 +154,7 @@
                             <DataGridTextColumn Header="Sinh viên" Binding="{Binding Member.Name}" Width="130"/>
                             <DataGridTextColumn Header="MSV" Binding="{Binding Member.StudentCode}" Width="80"/>
                             <DataGridTextColumn Header="Ngày mượn" Binding="{Binding BorrowDate, StringFormat='dd/MM/yyyy'}" Width="100"/>
+                            <DataGridTextColumn Header="Tình trạng" Binding="{Binding ConditionStatus}" Width="100"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>

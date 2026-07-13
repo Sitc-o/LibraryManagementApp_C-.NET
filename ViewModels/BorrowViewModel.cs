@@ -3,13 +3,14 @@ using System.Windows;
 using LibraryManagementApp.Data;
 using LibraryManagementApp.Models;
 using Microsoft.EntityFrameworkCore;
+using LibraryManagementApp.Services;
 
 namespace LibraryManagementApp.ViewModels
 {
     public class BorrowViewModel : ObservableObject
     {
-        // Factory để tạo DbContext (hỗ trợ DI / testability)
         private readonly Func<LibraryDbContext> _contextFactory;
+        private readonly AiService _aiService;
 
         // ===================== PROPERTIES =====================
         private string _studentCode = string.Empty;
@@ -31,6 +32,20 @@ namespace LibraryManagementApp.ViewModels
         {
             get => _returnBookId;
             set => SetProperty(ref _returnBookId, value);
+        }
+
+        private string _returnReview = string.Empty;
+        public string ReturnReview
+        {
+            get => _returnReview;
+            set => SetProperty(ref _returnReview, value);
+        }
+
+        private bool _isAiLoading = false;
+        public bool IsAiLoading
+        {
+            get => _isAiLoading;
+            set => SetProperty(ref _isAiLoading, value);
         }
 
         private string _statusMessage = "Nhập thông tin để mượn/trả sách.";
@@ -61,14 +76,15 @@ namespace LibraryManagementApp.ViewModels
         public BorrowViewModel(Func<LibraryDbContext> contextFactory)
         {
             _contextFactory = contextFactory;
+            _aiService = new AiService();
 
             BorrowBookCommand = new RelayCommand(
                 _ => BorrowBook(),
                 _ => !string.IsNullOrWhiteSpace(StudentCode) && !string.IsNullOrWhiteSpace(BookId));
 
             ReturnBookCommand = new RelayCommand(
-                _ => ReturnBook(),
-                _ => !string.IsNullOrWhiteSpace(ReturnBookId));
+                async _ => await ReturnBookAsync(),
+                _ => !string.IsNullOrWhiteSpace(ReturnBookId) && !IsAiLoading);
 
             LoadActiveBorrowsCommand = new RelayCommand(_ => LoadActiveBorrows());
 
@@ -153,9 +169,9 @@ namespace LibraryManagementApp.ViewModels
         }
 
         /// <summary>
-        /// Logic trả sách: cập nhật trạng thái BorrowTicket và mở lại sách
+        /// Logic trả sách: cập nhật trạng thái BorrowTicket, phân tích cảm xúc đánh giá và mở lại sách
         /// </summary>
-        public void ReturnBook()
+        public async Task ReturnBookAsync()
         {
             if (!int.TryParse(ReturnBookId, out int parsedBookId))
             {
@@ -178,16 +194,31 @@ namespace LibraryManagementApp.ViewModels
                     return;
                 }
 
+                string conditionStatus = "Bình thường";
+                
+                // Gọi AI để phân tích Review nếu có
+                if (!string.IsNullOrWhiteSpace(ReturnReview))
+                {
+                    IsAiLoading = true;
+                    StatusMessage = "AI đang phân tích đánh giá sách...";
+                    conditionStatus = await _aiService.AnalyzeReviewAsync(ReturnReview) ?? "Bình thường";
+                    IsAiLoading = false;
+                }
+
                 ticket.ReturnDate = DateTime.Now;
                 ticket.Status = BorrowStatus.Returned;
+                ticket.Review = ReturnReview;
+                ticket.ConditionStatus = conditionStatus;
+                
                 if (ticket.Book != null) ticket.Book.IsAvailable = true;
 
                 db.SaveChanges();
 
                 StatusMessage = $"Trả sách thành công: \"{ticket.Book?.Title}\" ← {ticket.Member?.Name}";
-                ShowMessage($"Trả sách thành công!\n\nSách: {ticket.Book?.Title}\nSinh viên: {ticket.Member?.Name}\nNgày trả: {ticket.ReturnDate:dd/MM/yyyy HH:mm}", "Thành công");
+                ShowMessage($"Trả sách thành công!\nSách: {ticket.Book?.Title}\nSinh viên: {ticket.Member?.Name}\nTình trạng: {conditionStatus}", "Thành công");
 
                 ReturnBookId = string.Empty;
+                ReturnReview = string.Empty;
                 LoadActiveBorrows();
             }
             catch (Exception ex)

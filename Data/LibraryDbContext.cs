@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using LibraryManagementApp.Models;
+using Microsoft.Extensions.Configuration;
+using System.IO;
+using System;
 
 namespace LibraryManagementApp.Data
 {
@@ -19,9 +22,13 @@ namespace LibraryManagementApp.Data
             // Chỉ cấu hình SQL Server nếu chưa được cấu hình từ bên ngoài (ví dụ: InMemory trong test)
             if (!optionsBuilder.IsConfigured)
             {
-                // Dùng LocalDB (mặc định của Visual Studio) thay vì SQLEXPRESS
-                optionsBuilder.UseSqlServer(
-                    @"Server=(localdb)\mssqllocaldb;Database=LibraryManagementDB;Trusted_Connection=True;TrustServerCertificate=True;");
+                IConfigurationRoot configuration = new ConfigurationBuilder()
+                    .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+                    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                    .Build();
+
+                var connectionString = configuration.GetConnectionString("DefaultConnection");
+                optionsBuilder.UseSqlServer(connectionString);
             }
         }
 

@@ -89,13 +89,38 @@
                         </Button>
                     </Grid>
 
-                    <!-- AI Loading indicator -->
-                    <StackPanel Orientation="Horizontal" Margin="0,4,0,14"
+                    <!-- AI Loading indicator (Category) -->
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,8"
                                 Visibility="{Binding IsAiLoading, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock Text="⏳ AI đang phân tích..." FontSize="11" Foreground="#7C3AED" FontStyle="Italic"/>
                     </StackPanel>
-                    <TextBlock Margin="0,4,0,14" FontSize="11" Foreground="#6B7280"
-                               Visibility="{Binding IsAiLoading, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+
+                    <!-- Mô tả (Tóm tắt sách) + AI Button -->
+                    <TextBlock Text="Mô tả / Tóm tắt" FontSize="12" Foreground="#6B7280" Margin="0,0,0,4"/>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0"
+                                 Text="{Binding InputDescription, UpdateSourceTrigger=PropertyChanged}"
+                                 TextWrapping="Wrap" AcceptsReturn="True" Height="60"
+                                 Padding="10,8" FontSize="13" BorderBrush="#D1D9E6" BorderThickness="1"/>
+                        <Button Grid.Column="2" VerticalAlignment="Top"
+                                Command="{Binding SuggestDescriptionCommand}"
+                                ToolTip="AI tự động viết tóm tắt cho sách"
+                                Padding="10,8" Cursor="Hand"
+                                Background="#10B981" Foreground="White"
+                                BorderThickness="0" FontSize="13">
+                            <Button.Content>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="📝" Margin="0,0,4,0"/>
+                                    <TextBlock Text="AI Tóm tắt"/>
+                                </StackPanel>
+                            </Button.Content>
+                        </Button>
+                    </Grid>
 
                     <Separator Margin="0,8"/>
 
@@ -166,6 +191,7 @@
                             <DataGridTextColumn Header="Tên sách" Binding="{Binding Title}" Width="*"/>
                             <DataGridTextColumn Header="Tác giả" Binding="{Binding Author}" Width="150"/>
                             <DataGridTextColumn Header="Thể loại" Binding="{Binding Category}" Width="110"/>
+                            <DataGridTextColumn Header="Mô tả / Tóm tắt" Binding="{Binding Description}" Width="200"/>
                             <DataGridTemplateColumn Header="Trạng thái" Width="100">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>

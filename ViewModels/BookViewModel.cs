@@ -31,6 +31,7 @@ namespace LibraryManagementApp.ViewModels
                     InputTitle = _selectedBook.Title;
                     InputAuthor = _selectedBook.Author;
                     InputCategory = _selectedBook.Category;
+                    InputDescription = _selectedBook.Description ?? string.Empty;
                 }
             }
         }
@@ -56,6 +57,13 @@ namespace LibraryManagementApp.ViewModels
             set => SetProperty(ref _inputCategory, value);
         }
 
+        private string _inputDescription = string.Empty;
+        public string InputDescription
+        {
+            get => _inputDescription;
+            set => SetProperty(ref _inputDescription, value);
+        }
+
         private string _statusMessage = "Sẵn sàng.";
         public string StatusMessage
         {
@@ -76,6 +84,7 @@ namespace LibraryManagementApp.ViewModels
         public RelayCommand DeleteBookCommand { get; }
         public RelayCommand ClearFormCommand { get; }
         public RelayCommand SuggestCategoryCommand { get; }
+        public RelayCommand SuggestDescriptionCommand { get; }
 
         // ===================== CONSTRUCTOR =====================
         public BookViewModel()
@@ -87,6 +96,7 @@ namespace LibraryManagementApp.ViewModels
             DeleteBookCommand = new RelayCommand(_ => DeleteBook(), _ => SelectedBook != null);
             ClearFormCommand = new RelayCommand(_ => ClearForm());
             SuggestCategoryCommand = new RelayCommand(async _ => await SuggestCategoryAsync(), _ => !string.IsNullOrWhiteSpace(InputTitle) && !IsAiLoading);
+            SuggestDescriptionCommand = new RelayCommand(async _ => await SuggestDescriptionAsync(), _ => !string.IsNullOrWhiteSpace(InputTitle) && !IsAiLoading);
 
             LoadBooks();
         }
@@ -129,6 +139,7 @@ namespace LibraryManagementApp.ViewModels
                     Title = InputTitle.Trim(),
                     Author = InputAuthor.Trim(),
                     Category = InputCategory.Trim(),
+                    Description = InputDescription.Trim(),
                     IsAvailable = true
                 };
                 db.Books.Add(newBook);
@@ -191,6 +202,7 @@ namespace LibraryManagementApp.ViewModels
             InputTitle = string.Empty;
             InputAuthor = string.Empty;
             InputCategory = string.Empty;
+            InputDescription = string.Empty;
             SelectedBook = null;
         }
 
@@ -213,6 +225,28 @@ namespace LibraryManagementApp.ViewModels
             else
             {
                 StatusMessage = suggestedCategory ?? "AI không phản hồi.";
+            }
+        }
+
+        private async Task SuggestDescriptionAsync()
+        {
+            if (string.IsNullOrWhiteSpace(InputTitle)) return;
+
+            IsAiLoading = true;
+            StatusMessage = "AI đang viết tóm tắt sách...";
+
+            var suggestedDescription = await _aiService.SummarizeBookAsync(InputTitle);
+
+            IsAiLoading = false;
+
+            if (!string.IsNullOrEmpty(suggestedDescription) && !suggestedDescription.StartsWith("LỖI"))
+            {
+                InputDescription = suggestedDescription;
+                StatusMessage = $"AI đã tóm tắt thành công.";
+            }
+            else
+            {
+                StatusMessage = suggestedDescription ?? "AI không phản hồi.";
             }
         }
     }

@@ -31,6 +31,10 @@ namespace LibraryManagementApp.Models
         [Required]
         public BorrowStatus Status { get; set; } = BorrowStatus.Borrowing;
 
+        public string? Review { get; set; }
+
+        public string? ConditionStatus { get; set; }
+
         // Navigation properties
         [ForeignKey(nameof(BookId))]
         public Book? Book { get; set; }

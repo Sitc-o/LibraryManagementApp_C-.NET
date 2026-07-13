@@ -31,6 +31,12 @@
 
                 <!-- Nav Buttons -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button x:Name="BtnDashboard" Content="📊  Dashboard &amp; AI Chat"
+                            Click="BtnDashboard_Click"
+                            Padding="16,8" Margin="4,0"
+                            FontSize="13" FontWeight="SemiBold"
+                            Background="Transparent" Foreground="#94A3B8"
+                            BorderThickness="0"/>
                     <Button x:Name="BtnBooks" Content="📚  Quản lý Sách"
                             Click="BtnBooks_Click"
                             Padding="16,8" Margin="4,0"

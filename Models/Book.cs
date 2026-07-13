@@ -21,6 +21,8 @@ namespace LibraryManagementApp.Models
         [MaxLength(100)]
         public string Category { get; set; } = string.Empty;
 
+        public string? Description { get; set; }
+
         public bool IsAvailable { get; set; } = true;
 
         // Navigation property

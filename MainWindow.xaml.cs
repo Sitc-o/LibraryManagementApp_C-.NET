@@ -11,13 +11,17 @@ public partial class MainWindow : Window
 {
     private readonly BookManagementView _bookView = new();
     private readonly BorrowView _borrowView = new();
+    private DashboardView? _dashboardView;
 
     public MainWindow()
     {
         InitializeComponent();
-        // Hiển thị BookManagementView mặc định
-        NavigateTo("books");
+        // Hiển thị Dashboard mặc định khi vào
+        NavigateTo("dashboard");
     }
+
+    private void BtnDashboard_Click(object sender, RoutedEventArgs e)
+        => NavigateTo("dashboard");
 
     private void BtnBooks_Click(object sender, RoutedEventArgs e)
         => NavigateTo("books");
@@ -42,12 +46,27 @@ public partial class MainWindow : Window
             ? new SolidColorBrush(Colors.White)
             : new SolidColorBrush(Color.FromRgb(148, 163, 184));
 
+        BtnDashboard.Background = page == "dashboard"
+            ? new SolidColorBrush(Color.FromRgb(124, 58, 237))  // #7C3AED (Tím cho AI Dashboard)
+            : new SolidColorBrush(Colors.Transparent);
+        BtnDashboard.Foreground = page == "dashboard"
+            ? new SolidColorBrush(Colors.White)
+            : new SolidColorBrush(Color.FromRgb(148, 163, 184));
+
+
         // Chuyển nội dung
-        MainContent.Content = page switch
+        if (page == "dashboard")
         {
-            "books" => _bookView,
-            "borrow" => _borrowView,
-            _ => _bookView
-        };
+            _dashboardView ??= new DashboardView();
+            MainContent.Content = _dashboardView;
+        }
+        else if (page == "books")
+        {
+            MainContent.Content = _bookView;
+        }
+        else
+        {
+            MainContent.Content = _borrowView;
+        }
     }
 }
